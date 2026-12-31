@@ -18,11 +18,11 @@ def construir_mapa(LISTA_PLATAFORMAS, LARGURA, ALTURA):
         P_L = 100
         P_X = randint(10, LARGURA - 110)
         cor = cores_plataforma["verde"] if i == 0 else cores_plataforma[cor_lista]
-        plataform = Plataforma(P_X, P_Y, P_L, cor)
-        dados["plataforma"].append(plataform)
+        nova_plataforma = Plataforma(P_X, P_Y, P_L, cor)
+        dados["plataforma"].append(nova_plataforma)
         if cor != cores_plataforma["azul"]:
-            ite = Item(plataform, cor, i, 0)
-            dados["itens"].append(ite)
+            item = Item(nova_plataforma, cor, i, 0)
+            dados["itens"].append(item)
         P_Y -= 30 + randint(30, 150)
     return dados
 
