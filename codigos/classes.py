@@ -74,7 +74,7 @@ class Item:
         self.cor = cor
         self.mola = True if cor == cores_plataforma["branco"] else False
         item = randint(1, 200)
-        self.moeda = (
+        self.tipo = (
             0
             if item <= 100 and i != 0
             else (
@@ -92,13 +92,13 @@ class Item:
         if self.mola:
             self.cor = (128, 128, 128)
             TELA.blit(imagem_mola, self.rect)
-        elif self.moeda == 1:
+        elif self.tipo == 1:
             self.cor = (255, 215, 0)
             TELA.blit(imagem_moeda, self.rect)
-        elif self.moeda == 2:
+        elif self.tipo == 2:
             self.cor = (0, 255, 255)
             TELA.blit(imagem_diamante, self.rect)
-        elif self.moeda == 3:
+        elif self.tipo == 3:
             self.cor = (255, 0, 255)
             TELA.blit(imagem_vida, self.rect)
 
