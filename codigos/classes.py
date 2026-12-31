@@ -30,7 +30,7 @@ class Plataforma:
         self.velocidade = randint(1,6)
         self.cor = cor
 
-        self.velocida_condition = True if cor == cores_plataforma["azul"] else False
+        self.se_move = True if cor == cores_plataforma["azul"] else False
         self.vermelho = True if cor == cores_plataforma["vermelho"] else False
 
     def desenhar(self, TELA):
@@ -40,7 +40,7 @@ class Plataforma:
             TELA.blit(imagem_plataforma_quebra, self.rect)
 
     def mover_azul(self, LARGURA):
-        if self.velocida_condition:
+        if self.se_move:
             self.X += self.velocidade
             self.rect.left = self.X
             if self.X > LARGURA - self.L or self.X < 0:
